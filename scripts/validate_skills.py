@@ -78,6 +78,23 @@ def broken_links(skill_dir: pathlib.Path) -> list[str]:
     return problems
 
 
+def unexpected_markdown_files() -> list[str]:
+    """Allow only README.md and AGENTS.md outside skills/<name>/."""
+    allowed_root = {ROOT / "README.md", ROOT / "AGENTS.md"}
+    problems = []
+    for md in sorted(ROOT.rglob("*.md")):
+        if any(part.startswith(".") for part in md.relative_to(ROOT).parts):
+            if md.relative_to(ROOT).parts[0] == ".git":
+                continue
+        if md in allowed_root:
+            continue
+        rel = md.relative_to(ROOT)
+        if len(rel.parts) >= 3 and rel.parts[0] == "skills":
+            continue
+        problems.append(f"{rel}: 仓库外层只保留 README.md 与 AGENTS.md，其余说明放入对应 skill 目录或转入脚本检查")
+    return problems
+
+
 def main() -> int:
     if not SKILLS_DIR.is_dir():
         print(f"✗ 找不到 skills/ 目录: {SKILLS_DIR}")
@@ -88,7 +105,7 @@ def main() -> int:
         print("✗ skills/ 下没有任何 skill 目录")
         return 1
 
-    errors: list[str] = []
+    errors: list[str] = unexpected_markdown_files()
     ok: list[str] = []
 
     for d in skill_dirs:
