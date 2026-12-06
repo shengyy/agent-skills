@@ -18,5 +18,5 @@ jobs:
         with:
           python-version: "3.15"
           check-latest: true
-      - name: Validate SKILL.md frontmatter
+      - name: Validate skills and repository layout
         run: python3 scripts/validate_skills.py
