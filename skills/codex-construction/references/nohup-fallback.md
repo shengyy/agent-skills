@@ -6,7 +6,7 @@ Claude Code 后台任务的寿命：终端、桌面应用、VS Code 里的本地
 
 ## 启动
 
-用 nohup 起后台并立即返回，之后靠 pid 判活。不能在前台等：外层工具超时会按进程组 SIGKILL，`nohup` 挡不住。`exec` 不能省：有它 `$!` 才是 codex 本身；没有它 `$!` 是 bash 包装，杀掉包装会留下 codex 孤儿继续跑。
+用 nohup 起后台并立即返回，之后靠 pid 判活。不要在前台等：有些外层工具超时会终止整个进程组，`nohup` 挡不住。`exec` 不能省：有它 `$!` 才是 codex 本身；没有它 `$!` 是 bash 包装，杀掉包装会留下 codex 孤儿继续跑。
 
 ```bash
 nohup bash -c 'exec codex exec -C <工作目录> -m gpt-6.3-astra -c model_reasoning_effort="medium" -c service_tier="default" \
