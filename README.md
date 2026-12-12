@@ -24,7 +24,7 @@ codex login
 
 | Skill | Description |
 |---|---|
-| [`codex-construction`](skills/codex-construction/SKILL.md) | Brief-driven delegation: the main agent writes an outcome-focused brief, delegates implementation to `codex exec` in the background with watchdog monitoring, and accepts work strictly by running real verification commands. Hard-codes only red lines and field-tested `codex` CLI behavior (`exec`, `resume`, stdin brief delivery, effort tiers, and failure recovery). |
+| [`codex-construction`](skills/codex-construction/SKILL.md) | Brief-driven delegation: the main agent writes an outcome-focused brief, delegates implementation to `codex exec` in the background with watchdog monitoring, and accepts work strictly by running real verification commands. Hard-codes only red lines and field-tested `codex` CLI behavior (`exec`, `resume`, stdin brief delivery, effort tiers, fast mode, and failure recovery). |
 
 ## Validate
 

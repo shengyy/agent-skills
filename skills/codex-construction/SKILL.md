@@ -28,39 +28,41 @@ description: 主代理写简报、Codex 裸调 codex exec 施工、主代理以�
 
 **交付**写成验收时会真正跑的检查：用什么命令、场景或数据，看到什么结果算成立；项目里有能驱动真实应用的 verify skill 就点名它和要走的功能。**重点**只放真正要紧的一两件事：用户最在意什么、哪里最容易做错、这批不做什么，全都重要就等于没有重点。已和用户敲定的决定与约束直接写进去；实现步骤不写，免得提前用掉 Codex 的设计空间。仓库里查得到的不复述，只给能省掉大量摸索的线索，例如已定位的故障入口、同类实现、已排除的方向。
 
-**质量与品味**上，这几条模型不会自己补，值得带上：
+**质量与品味**上，沿用仓库惯例、照着相邻代码和测试的写法来，Codex 自己会做，不用写进简报。值得带上的是它推不出来的偏好：
 
-- 门槛写成可感知的标准，例如「做到你愿意署名」；达到门槛需要的手段都授权：读任何代码、跑本地命令、重构本批涉及的代码、反复迭代。
-- 提交的测试只守真正会坏的地方，规模参照相邻测试；可逆、低影响的改动不写镜像实现的测试。
-- 读起来像这个仓库原本就有的代码，偏好删减和简单，可以指一两个写得好的文件做参照。新抽象、配置项或兼容层可以引入，说清为什么值得；说不清的，通常就是过度工程。
+- 门槛写成可感知的标准，例如「做到你愿意署名」。
+- 偏好删减和简单：新抽象、配置项或兼容层可以引入，说清为什么值得；说不清的，通常就是过度工程。测试同理，只守真正会坏的地方。
 - 知道的好工具、现成数据和已知的坑，用「我觉得 X 够用」的口吻给，它有更好的办法就用它的。
 
 **固定结尾**
 
-- **红线**：完整权限之外唯一的边界。只写不可逆或有外部代价的具体动作（push、部署、生产库、付费 API），附一句代价——这在仓库里看不出来，写明了它也认得出同类动作。没有就写「无」。
+- **红线**：完整权限之外唯一的边界。只写不可逆或有外部代价的具体动作（push、部署、生产库、付费 API），附一句代价——这在仓库里看不出来，写明了它也认得出同类动作。没有就写「无」，但别凭印象写：OpenAI 的发布说明提到 6.3 Astra 比上一代更常越过警告继续做、做出超出要求的动作。
 - **运行约定**：施工简报照抄下面这段，把 `N` 换成批号。不要另外要求先交计划：单轮会话交完计划就会结束。
 
 ```text
-这是无人值守的单轮会话，没有人会回答问题，提问只会卡住整批工作。设计、实现、验证方式和可逆的取舍都由你决定，不必请示；遇到歧义，按简报和仓库代码最直接支持的理解去做，把假设写进验收包。
-妨碍本批交付的问题从根因修掉。路上发现的其它问题，小而明确、不碰简报排除的部分、不影响简报要守的行为的，顺手修掉并单独 commit，方便验收时单独撤回；大的、有风险或需要取舍的，写成后续建议。交付里的每一项都实现、并按用户使用它的方式真正跑过（真实命令、改动的流程、读回写入的值）才算完成；编译通过、测试全绿不等于跑过，只交出初版、或以「下一步我会……」收尾都不算。
-只有推翻简报前提、需要不可逆的决定、要越过红线，或遇到本会话排除不了的阻塞时才停下，停下前先做完不依赖它的部分。
+这是无人值守的单轮会话，没有人会回答问题，提问只会卡住整批工作。设计、实现、验证方式和可逆的取舍都由你决定；遇到歧义，按简报和仓库代码最直接支持的理解去做，把假设写进验收包。
+妨碍本批交付的问题从根因修掉。路上发现的其它问题，小而明确、不碰简报排除的部分、不影响简报要守的行为的，顺手修掉并单独 commit，方便验收时单独撤回；大的、有风险或需要取舍的，写成后续建议。交付里的每一项都实现、并按用户使用它的方式真正跑过（真实命令、改动的流程、读回写入的值）才算完成；编译通过、测试全绿不等于跑过。
+一条路走不通，就在简报范围内换一条。只有推翻简报前提、需要不可逆的决定、要越过红线，或遇到本会话排除不了的阻塞时才停下，停下前先做完不依赖它的部分。
 最终消息是验收包，只写在消息里，不另存进仓库——过程记录对之后读代码的人是噪音：目标 / diff 摘要 / 删除项 / 验证证据（每项交付跑了什么命令、关键输出，含预期 RED）/ 自主判断与理由 / 顺手修复 / 后续建议 / 未验证项。末尾单独一行：完成写 `STAGE N DONE <commit hash>`；需要裁决或受阻写 `BLOCKED[批N]: <原因>`。
 ```
 
 **派工前自检**：没参与讨论的人只读这份简报，能不能说出为什么做、做成什么样算好、什么最重要、什么样的代码算有品味？说不出来就补简报。补不上的那段——通常是重点和品味——在用户心里，先问用户，别替用户编。
 
-## 档位
+## 档位与速度
 
-effort 是给 Codex 的推理预算，用 `medium` / `high` / `xhigh` 三档：要做的判断越多、错了越难回滚，给得越足。`low` 撑不起无人值守的施工；`max` / `ultra` 多花的钱换不来相应的提升，只在用户点名时用（CLI 都接受）。用户点名档位或模型时按用户的。
+effort 是给 Codex 的推理预算，主代理在 `high` 和 `xhigh` 之间选：默认 `high`；架构定型、资金/并发/安全核心、根因迟迟排查不出这类判断多、错了难回滚的用 `xhigh`。重派通常升到 `xhigh`，同档重试多半重犯同样的错；已在 `xhigh` 还不行，问题多半在简报。
 
-参考：常规施工 `medium`；设计、排查未知根因、独立验证 `high`；架构定型、资金/并发/安全核心 `xhigh`。重派通常升一档，同档重试多半重犯同样的错；已在 `xhigh` 还不行，问题多半在简报。
+`max` 和快速模式都是拿更多额度换结果，花不花由用户定：主代理觉得值得可以提议，用户点名才开，点名后这次派工的后续各批沿用。
+
+- `max`：把 effort 换成 `max`。用户点名其它档位（`low`、`medium`、`ultra`、`persistent`）或其它模型时同样照办，CLI 都接受。
+- 快速模式：启动时把 `service_tier` 从 `default` 换成 `priority`（`fast` 是它的别名），速度约 2 倍，同样的工作消耗更多额度。
 
 ## 启动
 
 主代理的工具能后台运行命令、并在命令退出时唤醒主代理（如 Claude Code Bash 的 `run_in_background`）时，把命令直接交给它，退出即收到通知，不用轮询；要中止就停掉这个后台任务，再用 `ps` 按工作目录或 session id 确认这次的 codex 进程已退出。后台任务的寿命要覆盖整批施工：Claude Code 在终端、桌面应用、VS Code 里的本地会话不限时；无人值守会话（`-p`、Agent SDK、CI、云端）默认 30 分钟、最长 2 小时，`-p` 以文本传 prompt 时默认 10 分钟，可用 `BASH_DEFAULT_TIMEOUT_MS` / `BASH_MAX_TIMEOUT_MS` 调高。工具没有这种能力、寿命覆盖不了，或主代理会话可能先结束时，改走 [nohup 回退](references/nohup-fallback.md)，启动、判活和中止都按那份文件。
 
 ```bash
-codex exec -C <工作目录> -m gpt-6.2-astra -c model_reasoning_effort="medium" \
+codex exec -C <工作目录> -m gpt-6.3-astra -c model_reasoning_effort="high" -c service_tier="default" \
   --dangerously-bypass-approvals-and-sandbox -o LAST.md - < BRIEF_FILE > RUN.log 2>&1
 ```
 
@@ -72,13 +74,13 @@ until [ -s LAST.md ] || [ -n "$(find RUN.log -mmin +20)" ]; do sleep 60; done
 
 启动要点（nohup 回退同样适用）：
 
-- 模型默认 `gpt-6.2-astra`，每次显式传 `-m`：`~/.codex/config.toml` 里的默认模型和档位是给交互用的，各机不同。用户点名换模型时先用 `codex exec --skip-git-repo-check -m <名字> "打印 ok"` 探针，exit 1 且报 `model is not supported` 即无效。
-- **effort 显式传**：漏传会静默掉回 config 默认档。
+- 模型默认 `gpt-6.3-astra`，每次显式传 `-m`：`~/.codex/config.toml` 里的默认模型、档位和 service tier 是给交互用的，各机不同。用户点名换模型时先用 `codex exec --skip-git-repo-check -m <名字> "打印 ok"` 探针，exit 1 且报 `model is not supported` 即无效。旧版 codex-cli 不认 `gpt-6.3-astra`，报的是同一个错（0.177.0 不认，0.177.3 可用），`codex update` 后再试。
+- **effort 和 service tier 都显式传**：漏传会静默继承 config 里的值，交互用的 config 可能正是 `max` 加快速模式。模型不支持的 tier 值只换来一行 `warning: Configured service tier … will be omitted from requests`，然后按标准速度照跑。
 - **简报走 stdin**（`- < FILE`）：放在 argv 会暴露到 `ps`，Codex 可能把自己的进程误认成另一个会话，转去监控而不开工。
 - `--dangerously-bypass-approvals-and-sandbox` 给完整权限、不设审批，exec 和 resume 都收；边界只靠红线。要隔离本机全局记忆与插件开销时追加 `--disable memories --disable plugins`。
 - `-C` 显式指定工作目录：主代理 shell 的 cwd 会随前面的命令漂移，多个 worktree 并行时更要写明。
 - `-o LAST.md` 把最终消息单独落盘，每批独立命名，启动前不得已存在。它在启动时就建成空文件，最终消息写入后才非空，所以判断交付用 `-s`，不用 `-f`。
-- 启动后看 `RUN.log` 头部：记下 `session id:` 供续接，核对 `workdir:` 和 `reasoning effort:`。
+- 启动后看 `RUN.log` 头部：记下 `session id:` 供续接，核对 `workdir:` 和 `reasoning effort:`。头部不显示 service tier。
 
 ## 监控
 
@@ -105,7 +107,7 @@ until [ -s LAST.md ] || [ -n "$(find RUN.log -mmin +20)" ]; do sleep 60; done
 裁决 BLOCKED、收口无交付、额度耗尽或崩溃后接着做、修复轮，都续上原施工会话：
 
 ```bash
-codex exec resume <session-id> -m gpt-6.2-astra -c model_reasoning_effort="<effort>" \
+codex exec resume <session-id> -m gpt-6.3-astra -c model_reasoning_effort="<effort>" \
   --dangerously-bypass-approvals-and-sandbox -o LAST2.md - < FIX_FILE > RUN2.log 2>&1
 ```
 
@@ -113,6 +115,7 @@ codex exec resume <session-id> -m gpt-6.2-astra -c model_reasoning_effort="<effo
 - 用显式 session id，不用 `--last`：`--last` 只在当前 cwd 找，找不到会静默新开空会话（exit 0、无警告）。session id 跨 cwd 有效。
 - resume 沿用会话最初的工作目录，在别的目录里起 resume 也改不了；要在另一个目录（例如另一个 worktree）做，开新会话。
 - effort 每次重传（resume 不继承，漏传会掉回 config 默认档）；权限旗标同样每次显式重传，避免被本机 config 的沙箱/审批设置覆盖。
+- service tier 相反，跟着会话走：resume 沿用会话启动时的 tier，重传 `-c service_tier` 也不生效。要开关快速模式，开新会话。
 - resume 后核对日志头部 `session id:` 与原会话一致。
 - 续接同样按启动一节后台起、配看门狗。续接用裸 CLI，`/codex:*` 插件看不见裸调起的会话。
 
