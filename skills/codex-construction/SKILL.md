@@ -50,11 +50,11 @@ description: 主代理写简报、Codex 裸调 codex exec 施工、主代理以�
 
 ## 档位与速度
 
-effort 是给 Codex 的推理预算，主代理在 `high` 和 `xhigh` 之间选：默认 `high`；架构定型、资金/并发/安全核心、根因迟迟排查不出这类判断多、错了难回滚的用 `xhigh`。重派通常升到 `xhigh`，同档重试多半重犯同样的错；已在 `xhigh` 还不行，问题多半在简报。
+effort 是给 Codex 的推理预算，主代理在 `medium` / `high` / `xhigh` 三档里选：要做的判断越多、错了越难回滚，给得越足。参考：常规施工 `medium`；设计、排查未知根因、独立验证 `high`；架构定型、资金/并发/安全核心 `xhigh`。重派通常升一档，同档重试多半重犯同样的错；已在 `xhigh` 还不行，问题多半在简报。
 
 `max` 和快速模式都是拿更多额度换结果，花不花由用户定：主代理觉得值得可以提议，用户点名才开，点名后这次派工的后续各批沿用。
 
-- `max`：把 effort 换成 `max`。用户点名其它档位（`low`、`medium`、`ultra`、`persistent`）或其它模型时同样照办，CLI 都接受。
+- `max`：把 effort 换成 `max`。
 - 快速模式：启动时把 `service_tier` 从 `default` 换成 `priority`（`fast` 是它的别名），速度约 2 倍，同样的工作消耗更多额度。
 
 ## 启动
@@ -62,7 +62,7 @@ effort 是给 Codex 的推理预算，主代理在 `high` 和 `xhigh` 之间选�
 主代理的工具能后台运行命令、并在命令退出时唤醒主代理（如 Claude Code Bash 的 `run_in_background`）时，把命令直接交给它，退出即收到通知，不用轮询；要中止就停掉这个后台任务，再用 `ps` 按工作目录或 session id 确认这次的 codex 进程已退出。后台任务的寿命要覆盖整批施工：Claude Code 在终端、桌面应用、VS Code 里的本地会话不限时；无人值守会话（`-p`、Agent SDK、CI、云端）默认 30 分钟、最长 2 小时，`-p` 以文本传 prompt 时默认 10 分钟，可用 `BASH_DEFAULT_TIMEOUT_MS` / `BASH_MAX_TIMEOUT_MS` 调高。工具没有这种能力、寿命覆盖不了，或主代理会话可能先结束时，改走 [nohup 回退](references/nohup-fallback.md)，启动、判活和中止都按那份文件。
 
 ```bash
-codex exec -C <工作目录> -m gpt-6.3-astra -c model_reasoning_effort="high" -c service_tier="default" \
+codex exec -C <工作目录> -m gpt-6.3-astra -c model_reasoning_effort="medium" -c service_tier="default" \
   --dangerously-bypass-approvals-and-sandbox -o LAST.md - < BRIEF_FILE > RUN.log 2>&1
 ```
 
